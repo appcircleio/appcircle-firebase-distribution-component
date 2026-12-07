@@ -16,3 +16,14 @@ Distribute your builds via Firebase App Distribution
 - `AC_FIREBASE_RELEASE_NOTES_PATH`: Release Notes Path. If you use Publish Release Notes component before this step, release-notes.txt will be used as release notes.
 - `AC_FIREBASE_GROUPS`: Firebase Groups. Firebase tester groups you want to invite.
 - `AC_FIREBASE_EXTRA_PARAMETERS`: Extra parameters. Extra command line parameters. Enter --debug for debug mode.
+
+## Running tests
+
+Unit tests use RSpec and the Ruby standard library only (no Gemfile or Bundler).
+
+```bash
+gem install rspec
+ruby test/test_main.rb
+```
+
+The run prints one line per test and a line coverage report for `main.rb` at the end. Tests never download or run the Firebase CLI, never use the network, and only write inside a temporary directory.
